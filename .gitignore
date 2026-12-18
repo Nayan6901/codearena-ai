@@ -1,0 +1,17 @@
+ Build outputs
+target/
+build/
+dist/
+node_modules/
+__pycache__/
+.venv/
+
+# Secrets: never commit these
+.env
+*.pem
+
+# Editors and OS
+.idea/
+*.iml
+.DS_Store
+*.log
