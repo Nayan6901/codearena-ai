@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16        # PostgreSQL 16 + pgvector (for AI embeddings later)
+    environment:
+      POSTGRES_DB: codearena
+      POSTGRES_USER: codearena
+      POSTGRES_PASSWORD: codearena_dev   # local dev only, never real secrets
+    ports:
+      - "127.0.0.1:5432:5432"            # reachable only from this server, not the internet
+    volumes:
+      - pgdata:/var/lib/postgresql/data  # data survives container restarts
+
+  redis:
+    image: redis:7-alpine                # small Redis image; our job queue
+    ports:
+      - "127.0.0.1:6379:6379"
+
+volumes:
+  pgdata:
